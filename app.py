@@ -114,7 +114,7 @@ def fetch_announcements(cur, limit=None):
 
 
 @app.route("/")
-def home():
+def index():
     with get_db() as conn:
         with conn.cursor() as cur:
             announcements = fetch_announcements(cur, 3)
@@ -272,7 +272,7 @@ def delete_announcement(id):
 def logout():
     session.clear()
     flash("You have logged out.", "info")
-    return redirect(url_for("home"))
+    return redirect(url_for("index"))
 
 
 # Render uses gunicorn, while this block is useful for local development.
