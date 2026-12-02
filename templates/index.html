@@ -1,0 +1,875 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>University Portal | Home</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fb;
+            color: #17243b;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background-color: #102542;
+            padding: 18px 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .navbar-brand span {
+            color: #35c6d0;
+        }
+
+        .navbar .nav-link {
+            color: #dce5f2;
+            margin: 0 10px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .navbar .nav-link:hover {
+            color: #35c6d0;
+        }
+
+        .login-btn {
+            background-color: #35c6d0;
+            color: #102542 !important;
+            padding: 9px 20px !important;
+            border-radius: 7px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(rgba(10, 28, 53, 0.83),
+                                rgba(10, 28, 53, 0.83)),
+                url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600')
+                center/cover;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #35c6d0;
+        }
+
+        .hero p {
+            color: #dce5f2;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background-color: #35c6d0;
+            color: #102542;
+            text-decoration: none;
+            padding: 13px 27px;
+            border-radius: 7px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .primary-btn:hover {
+            background-color: white;
+            color: #102542;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border: 1px solid white;
+            border-radius: 7px;
+            margin-left: 10px;
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background-color: white;
+            color: #102542;
+        }
+
+        /* Statistics */
+
+        .stats {
+            background-color: white;
+            padding: 35px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .stat-item {
+            text-align: center;
+            border-right: 1px solid #e5eaf1;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-item h2 {
+            color: #102542;
+            font-size: 30px;
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: #7c8799;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* General Sections */
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #102542;
+        }
+
+        .section-title p {
+            color: #7c8799;
+            margin-top: 10px;
+        }
+
+        .title-line {
+            width: 60px;
+            height: 4px;
+            background-color: #35c6d0;
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+        /* About */
+
+        .about-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .about-box h3 {
+            color: #102542;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .about-box p {
+            color: #718096;
+            line-height: 1.9;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Departments */
+
+        .department-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+
+        .department-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.09);
+        }
+
+        .department-icon {
+            width: 65px;
+            height: 65px;
+            background-color: #e5f9fa;
+            color: #159eaa;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin: 0 auto 20px;
+        }
+
+        .department-card h5 {
+            font-weight: 700;
+            color: #102542;
+            margin-bottom: 12px;
+        }
+
+        .department-card p {
+            color: #7c8799;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* Announcements */
+
+        .announcement-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            height: 100%;
+            border-left: 4px solid #35c6d0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+        }
+
+        .announcement-date {
+            color: #159eaa;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .announcement-card h5 {
+            font-weight: 700;
+            color: #102542;
+            margin-bottom: 12px;
+        }
+
+        .announcement-card p {
+            color: #7c8799;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .read-more {
+            color: #159eaa;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* Call To Action */
+
+        .cta {
+            background-color: #102542;
+            color: white;
+            padding: 65px 20px;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #c6d2e2;
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+
+        footer {
+            background-color: #09182c;
+            color: white;
+            padding: 45px 0 20px;
+        }
+
+        footer h5 {
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        footer p,
+        footer a {
+            color: #aab8ca;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        footer a {
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #35c6d0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #26364b;
+            margin-top: 30px;
+            padding-top: 20px;
+            text-align: center;
+            color: #8c9bb0;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                min-height: 480px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .stat-item {
+                border-right: none;
+                margin-bottom: 20px;
+            }
+
+            .section {
+                padding: 55px 0;
+            }
+
+            .secondary-btn {
+                margin: 10px 0 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            Uni<span>Portal</span>
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Accueil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/departments">Départements</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/announcements">Actualités</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">À propos</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link login-btn" href="/login">
+                        Administration
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <h1>
+                Welcome to <span>Our University</span>
+            </h1>
+
+            <p>
+                Discover a world of knowledge, innovation and opportunities.
+                Our university is committed to providing quality education,
+                developing research and preparing students for the future.
+            </p>
+
+            <a href="/departments" class="primary-btn">
+                Explore Departments
+            </a>
+
+            <a href="/announcements" class="secondary-btn">
+                Latest News
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-3 col-6 stat-item">
+                <h2>5000+</h2>
+                <p>Students</p>
+            </div>
+
+            <div class="col-md-3 col-6 stat-item">
+                <h2>20+</h2>
+                <p>Departments</p>
+            </div>
+
+            <div class="col-md-3 col-6 stat-item">
+                <h2>300+</h2>
+                <p>Teachers</p>
+            </div>
+
+            <div class="col-md-3 col-6 stat-item">
+                <h2>30+</h2>
+                <p>Years of Excellence</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+
+<section class="section" id="about">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>About Our University</h2>
+
+            <div class="title-line"></div>
+
+            <p>Discover our mission, vision and academic environment.</p>
+
+        </div>
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-lg-6">
+
+                <div class="about-box">
+
+                    <h3>Education for a Better Future</h3>
+
+                    <p>
+                        Our university is a place where knowledge,
+                        creativity and innovation come together.
+                        We provide students with a high-quality
+                        learning environment and opportunities
+                        for academic and professional development.
+                    </p>
+
+                    <p>
+                        Through our academic departments,
+                        research activities and educational programs,
+                        we aim to prepare future generations
+                        to meet the challenges of tomorrow.
+                    </p>
+
+                    <a href="/departments" class="primary-btn">
+                        Discover More
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <img
+                    src="https://images.unsplash.com/photo-1562774053-701939374585?w=900"
+                    alt="University Campus"
+                    class="about-image"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DEPARTMENTS SECTION ================= -->
+
+<section class="section bg-light">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Our Departments</h2>
+
+            <div class="title-line"></div>
+
+            <p>Explore our different academic fields.</p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="department-card">
+
+                    <div class="department-icon">💻</div>
+
+                    <h5>Computer Science</h5>
+
+                    <p>
+                        Study programming, artificial intelligence,
+                        software engineering and computer systems.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="department-card">
+
+                    <div class="department-icon">⚗️</div>
+
+                    <h5>Chemistry</h5>
+
+                    <p>
+                        Explore chemical sciences, laboratory research
+                        and scientific innovation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="department-card">
+
+                    <div class="department-icon">📐</div>
+
+                    <h5>Mathematics</h5>
+
+                    <p>
+                        Develop analytical skills through mathematics,
+                        statistics and applied sciences.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="department-card">
+
+                    <div class="department-icon">🔬</div>
+
+                    <h5>Physics</h5>
+
+                    <p>
+                        Discover the fundamental principles
+                        of physics and modern technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="/departments" class="primary-btn">
+                View All Departments
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ANNOUNCEMENTS SECTION ================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Latest Announcements</h2>
+
+            <div class="title-line"></div>
+
+            <p>Stay informed about the latest university news.</p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="announcement-card">
+
+                    <div class="announcement-date">
+                        📅 20 November 2026
+                    </div>
+
+                    <h5>Registration Announcement</h5>
+
+                    <p>
+                        Students are informed that registration
+                        for the new academic activities is now open.
+                    </p>
+
+                    <a href="/announcements" class="read-more">
+                        Read More →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="announcement-card">
+
+                    <div class="announcement-date">
+                        📅 18 November 2026
+                    </div>
+
+                    <h5>Scientific Conference</h5>
+
+                    <p>
+                        The university announces an upcoming
+                        scientific conference about innovation
+                        and modern technologies.
+                    </p>
+
+                    <a href="/announcements" class="read-more">
+                        Read More →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="announcement-card">
+
+                    <div class="announcement-date">
+                        📅 15 November 2026
+                    </div>
+
+                    <h5>Examination Schedule</h5>
+
+                    <p>
+                        The examination schedule for students
+                        will be published through the university portal.
+                    </p>
+
+                    <a href="/announcements" class="read-more">
+                        Read More →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+
+            <a href="/announcements" class="primary-btn">
+                View All Announcements
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="cta">
+
+    <div class="container">
+
+        <h2>Stay Connected With Your University</h2>
+
+        <p>
+            Access university information, academic departments
+            and the latest announcements in one place.
+        </p>
+
+        <a href="/announcements" class="primary-btn">
+            Explore News
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <h5>UniPortal</h5>
+
+                <p>
+                    Your university information platform.
+                    Discover academic opportunities,
+                    university news and important announcements.
+                </p>
+
+            </div>
+
+
+            <div class="col-lg-4">
+
+                <h5>Quick Links</h5>
+
+                <p><a href="/">Home</a></p>
+
+                <p><a href="/departments">Departments</a></p>
+
+                <p><a href="/announcements">Announcements</a></p>
+
+                <p><a href="/login">Administration</a></p>
+
+            </div>
+
+
+            <div class="col-lg-4">
+
+                <h5>Contact Information</h5>
+
+                <p>📍 University Campus</p>
+
+                <p>✉️ contact@university.edu</p>
+
+                <p>☎️ +213 000 000 000</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 UniPortal. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Bootstrap JavaScript -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16
+    container_name: university_db
+    environment:
+      POSTGRES_DB: universityCloud
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - university_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d universityCloud"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  web:
+    build: .
+    container_name: university_web
+    ports:
+      - "5000:5000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      POSTGRES_DB: universityCloud
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      SECRET_KEY: change-this-secret-key-before-production
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "python -c 'from app import init_db; init_db()' && gunicorn --bind 0.0.0.0:5000 --workers 2 app:app"
+    networks:
+      - university_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  university_network:
+    driver: bridge
