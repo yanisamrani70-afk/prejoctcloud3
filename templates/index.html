@@ -68,16 +68,15 @@
         /* Hero Section */
 
         .hero {
-            min-height: 570px;
-            display: flex;
-            align-items: center;
-            background:
-                linear-gradient(rgba(10, 28, 53, 0.83),
-                                rgba(10, 28, 53, 0.83)),
-                url('https://images.unsplash.com/photo-1562774053-701939374585?w=1600')
-                center/cover;
-            color: white;
-        }
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(rgba(10, 28, 53, 0.83),
+                        rgba(10, 28, 53, 0.83)),
+        url("/static/images/image.png") center/cover;
+    color: white;
+}
 
         .hero-content {
             max-width: 700px;
@@ -554,9 +553,9 @@
             <div class="col-lg-6">
 
                 <img
-                    src="https://images.unsplash.com/photo-1562774053-701939374585?w=900"
-                    alt="University Campus"
-                    class="about-image"
+                   src="{{ url_for('static', filename='images/image.png') }}"
+              alt="University Campus"
+               class="about-image"
                 >
 
             </div>
@@ -809,7 +808,7 @@
 
             <div class="col-lg-4">
 
-                <h5>UniPortal</h5>
+                <h5>UMBB</h5>
 
                 <p>
                     Your university information platform.
